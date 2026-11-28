@@ -1,0 +1,173 @@
+{
+  "simulation": {
+    "fps": 30,
+    "day_duration_sec": 120.0,
+    "nominal_freq": 60.0,
+    "min_freq": 55.0,
+    "max_freq": 65.0,
+    "min_inertia": 80.0,
+    "inertia_factor": 0.45,
+    "damping_factor": 0.12,
+    "violation_recovery_rate": 1.5,
+    "overheat_trip_sec": 5.0,
+    "tie_line_trip_duration_sec": 5.0,
+    "line_warning_ratio": 0.80,
+    "line_overload_ratio": 1.00,
+    "base_price_per_mw_sec": 30.0,
+    "command_cooldown_sec": 2.5,
+    "default_warning_lead_sec": 12.0,
+    "stable_freq_band": 0.15,
+    "trend_history_sec": 60.0,
+    "trend_sample_interval_sec": 0.5,
+    "load_noise_amplitude": 0.02
+  },
+  "emergency_help": {
+    "cost": 15000,
+    "power_mw": 50.0,
+    "duration_sec": 15.0,
+    "cooldown_sec": 30.0
+  },
+  "weather_multipliers": {
+    "sunny": { "hydro": 1.0, "solar": 1.0 },
+    "cloudy": { "hydro": 1.0, "solar": 0.45 },
+    "rain": { "hydro": 1.25, "solar": 0.15 }
+  },
+  "demand_curve": [
+    [0.0, 0.65],
+    [4.0, 0.55],
+    [8.0, 0.95],
+    [12.0, 1.00],
+    [15.0, 0.95],
+    [18.0, 1.35],
+    [20.0, 1.25],
+    [22.0, 0.90],
+    [24.0, 0.65]
+  ],
+  "price_curve": [
+    [0.0, 1.0],
+    [10.0, 1.0],
+    [11.0, 0.7],
+    [15.0, 0.7],
+    [16.0, 1.0],
+    [17.0, 1.5],
+    [20.0, 1.5],
+    [21.0, 1.0],
+    [24.0, 1.0]
+  ],
+  "generators": {
+    "thermal": {
+      "name": "火力発電所",
+      "short_name": "火力",
+      "max_mw": 80.0,
+      "min_mw": 10.0,
+      "ramp_rate": 6.0,
+      "cost": 40000,
+      "build_time": 12.0,
+      "default_line_capacity": 100.0,
+      "is_sync": true
+    },
+    "advanced_thermal": {
+      "name": "新型火力発電所",
+      "short_name": "新型火力",
+      "max_mw": 120.0,
+      "min_mw": 15.0,
+      "ramp_rate": 14.0,
+      "cost": 90000,
+      "build_time": 15.0,
+      "default_line_capacity": 140.0,
+      "is_sync": true,
+      "gf_gain": 45.0,
+      "gf_limit": 18.0,
+      "gf_deadband": 0.02,
+      "lfc_gain": 12.0
+    },
+    "hydro": {
+      "name": "水力発電所",
+      "short_name": "水力",
+      "max_mw": 45.0,
+      "min_mw": 0.0,
+      "ramp_rate": 0.0,
+      "cost": 55000,
+      "build_time": 12.0,
+      "default_line_capacity": 70.0,
+      "is_sync": true
+    },
+    "solar": {
+      "name": "太陽光発電所",
+      "short_name": "太陽光",
+      "max_mw": 70.0,
+      "min_mw": 0.0,
+      "ramp_rate": 0.0,
+      "cost": 35000,
+      "build_time": 10.0,
+      "default_line_capacity": 90.0,
+      "is_sync": false
+    },
+    "pumped_hydro": {
+      "name": "揚水発電所",
+      "short_name": "揚水",
+      "max_mw": 70.0,
+      "min_mw": 0.0,
+      "pump_max_mw": 60.0,
+      "ramp_rate": 35.0,
+      "max_energy_mws": 4200.0,
+      "initial_energy_ratio": 0.5,
+      "pump_efficiency": 0.80,
+      "cost": 80000,
+      "build_time": 14.0,
+      "default_line_capacity": 90.0,
+      "is_sync": true
+    }
+  },
+  "upgrades": {
+    "lfc": {
+      "name": "オート制御システム(LFC)",
+      "description": "新型火力の目標出力を60.00Hzへ自動追従",
+      "cost": 60000
+    },
+    "radar": {
+      "name": "未来予報レーダー",
+      "description": "事前予告を25秒前に延長＆24h需要カーブ表示",
+      "cost": 40000,
+      "warning_lead_sec": 25.0
+    },
+    "cooling": {
+      "name": "送電線クーリング強化",
+      "description": "全送電線の許容容量を+30%アップ",
+      "cost": 50000,
+      "capacity_multiplier": 1.3
+    },
+    "quick_cmd": {
+      "name": "クイック指令通信",
+      "description": "発電所への指令クールダウンを半減",
+      "cost": 45000,
+      "cooldown_multiplier": 0.5
+    }
+  },
+  "difficulties": {
+    "easy": {
+      "name": "初級",
+      "freq_tolerance": 0.80,
+      "max_violation_sec": 7.0,
+      "start_money": 80000
+    },
+    "normal": {
+      "name": "中級",
+      "freq_tolerance": 0.50,
+      "max_violation_sec": 5.0,
+      "start_money": 60000
+    },
+    "hard": {
+      "name": "上級",
+      "freq_tolerance": 0.30,
+      "max_violation_sec": 4.0,
+      "start_money": 45000
+    }
+  },
+  "ranks": [
+    { "rank": "S", "min_score": 90, "title": "伝説の中央給電司令官" },
+    { "rank": "A", "min_score": 75, "title": "熟練の系統マスター" },
+    { "rank": "B", "min_score": 55, "title": "頼れる電力ディスパッチャー" },
+    { "rank": "C", "min_score": 0, "title": "見習い運用オペレーター" }
+  ]
+}

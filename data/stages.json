@@ -1,0 +1,741 @@
+{
+  "stages": [
+    {
+      "id": "stage_1",
+      "number": 1,
+      "title": "街の明かりを守れ",
+      "subtitle": "火力・水力と司令塔モードの基本",
+      "target_days": 1,
+      "start_hour": 6.0,
+      "start_weather": "sunny",
+      "start_money": 50000,
+      "freq_tolerance": 0.60,
+      "max_violation_sec": 6.0,
+      "target_revenue": 250000,
+      "enable_day_night_curve": false,
+      "available_generators": ["thermal", "hydro"],
+      "available_upgrades": ["quick_cmd", "radar"],
+      "enable_emergency_help": false,
+      "substations": [
+        { "id": "sub_a", "name": "中央変電所", "x": 170, "y": 132 }
+      ],
+      "tie_lines": [],
+      "generators": [
+        {
+          "id": "gen_t1",
+          "name": "第1火力",
+          "gen_type": "thermal",
+          "substation_id": "sub_a",
+          "x": 64,
+          "y": 96,
+          "initial_mw": 45.0,
+          "is_connected": true,
+          "line_capacity": 100.0
+        },
+        {
+          "id": "gen_h1",
+          "name": "山間水力",
+          "gen_type": "hydro",
+          "substation_id": "sub_a",
+          "x": 64,
+          "y": 168,
+          "is_connected": true,
+          "line_capacity": 70.0
+        }
+      ],
+      "loads": [
+        {
+          "id": "load_1",
+          "name": "中央タウン",
+          "substation_id": "sub_a",
+          "x": 276,
+          "y": 100,
+          "base_mw": 55.0,
+          "is_connected": true,
+          "line_capacity": 100.0
+        },
+        {
+          "id": "load_2",
+          "name": "駅前商店街",
+          "substation_id": "sub_a",
+          "x": 276,
+          "y": 164,
+          "base_mw": 35.0,
+          "is_connected": true,
+          "line_capacity": 80.0
+        }
+      ],
+      "build_slots": [
+        { "id": "slot_1", "substation_id": "sub_a", "x": 118, "y": 78 },
+        { "id": "slot_2", "substation_id": "sub_a", "x": 118, "y": 186 }
+      ],
+      "events": [
+        {
+          "id": "s1_ev1",
+          "trigger_sec": 35.0,
+          "duration_sec": 0.0,
+          "event_type": "add_load",
+          "title": "新興住宅地が接続",
+          "description": "北地区に住宅地(20MW)が新設されます。火力出力を上げてください。",
+          "params": {
+            "load": {
+              "id": "load_3",
+              "name": "北住宅地",
+              "substation_id": "sub_a",
+              "x": 236,
+              "y": 78,
+              "base_mw": 20.0,
+              "is_connected": true,
+              "line_capacity": 60.0
+            }
+          }
+        },
+        {
+          "id": "s1_ev2",
+          "trigger_sec": 75.0,
+          "duration_sec": 30.0,
+          "template": "evening_rush"
+        }
+      ]
+    },
+    {
+      "id": "stage_2",
+      "number": 2,
+      "title": "昼と夜の波に乗れ",
+      "subtitle": "24時間サイクルと揚水発電の活用",
+      "target_days": 2,
+      "start_hour": 6.0,
+      "start_weather": "sunny",
+      "start_money": 60000,
+      "freq_tolerance": 0.50,
+      "max_violation_sec": 5.0,
+      "target_revenue": 650000,
+      "enable_day_night_curve": true,
+      "available_generators": ["thermal", "hydro", "pumped_hydro"],
+      "available_upgrades": ["quick_cmd", "radar", "cooling"],
+      "enable_emergency_help": false,
+      "substations": [
+        { "id": "sub_a", "name": "中央変電所", "x": 170, "y": 132 }
+      ],
+      "tie_lines": [],
+      "generators": [
+        {
+          "id": "gen_t1",
+          "name": "第1火力",
+          "gen_type": "thermal",
+          "substation_id": "sub_a",
+          "x": 58,
+          "y": 88,
+          "initial_mw": 50.0,
+          "is_connected": true,
+          "line_capacity": 100.0
+        },
+        {
+          "id": "gen_h1",
+          "name": "渓谷水力",
+          "gen_type": "hydro",
+          "substation_id": "sub_a",
+          "x": 58,
+          "y": 132,
+          "is_connected": true,
+          "line_capacity": 70.0
+        },
+        {
+          "id": "gen_p1",
+          "name": "黒部揚水ダム",
+          "gen_type": "pumped_hydro",
+          "substation_id": "sub_a",
+          "x": 58,
+          "y": 176,
+          "is_connected": true,
+          "line_capacity": 90.0
+        }
+      ],
+      "loads": [
+        {
+          "id": "load_1",
+          "name": "メトロシティ",
+          "substation_id": "sub_a",
+          "x": 280,
+          "y": 96,
+          "base_mw": 70.0,
+          "is_connected": true,
+          "line_capacity": 120.0
+        },
+        {
+          "id": "load_2",
+          "name": "臨海工業団地",
+          "substation_id": "sub_a",
+          "x": 280,
+          "y": 168,
+          "base_mw": 50.0,
+          "is_connected": true,
+          "line_capacity": 100.0
+        }
+      ],
+      "build_slots": [
+        { "id": "slot_1", "substation_id": "sub_a", "x": 116, "y": 78 },
+        { "id": "slot_2", "substation_id": "sub_a", "x": 116, "y": 186 }
+      ],
+      "events": [
+        {
+          "id": "s2_ev1",
+          "trigger_sec": 60.0,
+          "duration_sec": 25.0,
+          "template": "evening_rush"
+        },
+        {
+          "id": "s2_ev2",
+          "trigger_sec": 150.0,
+          "duration_sec": 0.0,
+          "event_type": "add_load",
+          "title": "商業モール開業",
+          "description": "新商業モール(25MW)が系統に接続されます。",
+          "params": {
+            "load": {
+              "id": "load_3",
+              "name": "商業モール",
+              "substation_id": "sub_a",
+              "x": 236,
+              "y": 186,
+              "base_mw": 25.0,
+              "is_connected": true,
+              "line_capacity": 70.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage_3",
+      "number": 3,
+      "title": "太陽が沈むとき",
+      "subtitle": "太陽光発電と天候変化・ダックカーブ攻略",
+      "target_days": 2,
+      "start_hour": 6.0,
+      "start_weather": "sunny",
+      "start_money": 75000,
+      "freq_tolerance": 0.50,
+      "max_violation_sec": 5.0,
+      "target_revenue": 800000,
+      "enable_day_night_curve": true,
+      "available_generators": ["thermal", "advanced_thermal", "hydro", "solar", "pumped_hydro"],
+      "available_upgrades": ["lfc", "radar", "cooling", "quick_cmd"],
+      "enable_emergency_help": true,
+      "substations": [
+        { "id": "sub_a", "name": "中央変電所", "x": 170, "y": 132 }
+      ],
+      "tie_lines": [],
+      "generators": [
+        {
+          "id": "gen_at1",
+          "name": "新型火力1号",
+          "gen_type": "advanced_thermal",
+          "substation_id": "sub_a",
+          "x": 54,
+          "y": 82,
+          "initial_mw": 55.0,
+          "gf_enabled": true,
+          "is_connected": true,
+          "line_capacity": 140.0
+        },
+        {
+          "id": "gen_s1",
+          "name": "メガソーラー東",
+          "gen_type": "solar",
+          "substation_id": "sub_a",
+          "x": 54,
+          "y": 132,
+          "is_connected": true,
+          "line_capacity": 90.0
+        },
+        {
+          "id": "gen_p1",
+          "name": "高地揚水ダム",
+          "gen_type": "pumped_hydro",
+          "substation_id": "sub_a",
+          "x": 54,
+          "y": 182,
+          "is_connected": true,
+          "line_capacity": 90.0
+        }
+      ],
+      "loads": [
+        {
+          "id": "load_1",
+          "name": "サンシャイン市",
+          "substation_id": "sub_a",
+          "x": 284,
+          "y": 92,
+          "base_mw": 75.0,
+          "is_connected": true,
+          "line_capacity": 130.0
+        },
+        {
+          "id": "load_2",
+          "name": "ハイテクパーク",
+          "substation_id": "sub_a",
+          "x": 284,
+          "y": 172,
+          "base_mw": 60.0,
+          "is_connected": true,
+          "line_capacity": 110.0
+        }
+      ],
+      "build_slots": [
+        { "id": "slot_1", "substation_id": "sub_a", "x": 114, "y": 78 },
+        { "id": "slot_2", "substation_id": "sub_a", "x": 114, "y": 186 },
+        { "id": "slot_3", "substation_id": "sub_a", "x": 228, "y": 78 }
+      ],
+      "events": [
+        {
+          "id": "s3_ev1",
+          "trigger_sec": 45.0,
+          "duration_sec": 30.0,
+          "template": "weather_cloudy"
+        },
+        {
+          "id": "s3_ev2",
+          "trigger_sec": 75.0,
+          "duration_sec": 0.0,
+          "template": "weather_sunny"
+        },
+        {
+          "id": "s3_ev3",
+          "trigger_sec": 140.0,
+          "duration_sec": 35.0,
+          "template": "weather_rain"
+        },
+        {
+          "id": "s3_ev4",
+          "trigger_sec": 180.0,
+          "duration_sec": 30.0,
+          "template": "heatwave"
+        }
+      ]
+    },
+    {
+      "id": "stage_4",
+      "number": 4,
+      "title": "過熱する送電網",
+      "subtitle": "2変電所と連系線容量・緊急ヘルプ電力",
+      "target_days": 3,
+      "start_hour": 6.0,
+      "start_weather": "sunny",
+      "start_money": 90000,
+      "freq_tolerance": 0.45,
+      "max_violation_sec": 5.0,
+      "target_revenue": 1400000,
+      "enable_day_night_curve": true,
+      "available_generators": ["thermal", "advanced_thermal", "hydro", "solar", "pumped_hydro"],
+      "available_upgrades": ["lfc", "radar", "cooling", "quick_cmd"],
+      "enable_emergency_help": true,
+      "substations": [
+        { "id": "sub_w", "name": "西変電所", "x": 112, "y": 132 },
+        { "id": "sub_e", "name": "東変電所", "x": 228, "y": 132 }
+      ],
+      "tie_lines": [
+        {
+          "id": "tie_we",
+          "from_substation": "sub_w",
+          "to_substation": "sub_e",
+          "capacity_mw": 65.0
+        }
+      ],
+      "generators": [
+        {
+          "id": "gen_w1",
+          "name": "西新型火力",
+          "gen_type": "advanced_thermal",
+          "substation_id": "sub_w",
+          "x": 42,
+          "y": 86,
+          "initial_mw": 70.0,
+          "gf_enabled": true,
+          "is_connected": true,
+          "line_capacity": 130.0
+        },
+        {
+          "id": "gen_w2",
+          "name": "西渓谷水力",
+          "gen_type": "hydro",
+          "substation_id": "sub_w",
+          "x": 42,
+          "y": 178,
+          "is_connected": true,
+          "line_capacity": 70.0
+        },
+        {
+          "id": "gen_e1",
+          "name": "東太陽光",
+          "gen_type": "solar",
+          "substation_id": "sub_e",
+          "x": 228,
+          "y": 76,
+          "is_connected": true,
+          "line_capacity": 90.0
+        },
+        {
+          "id": "gen_e2",
+          "name": "東揚水ダム",
+          "gen_type": "pumped_hydro",
+          "substation_id": "sub_e",
+          "x": 228,
+          "y": 188,
+          "is_connected": true,
+          "line_capacity": 90.0
+        }
+      ],
+      "loads": [
+        {
+          "id": "load_w1",
+          "name": "西住宅街",
+          "substation_id": "sub_w",
+          "x": 112,
+          "y": 76,
+          "base_mw": 55.0,
+          "is_connected": true,
+          "line_capacity": 100.0
+        },
+        {
+          "id": "load_e1",
+          "name": "東ビジネス街",
+          "substation_id": "sub_e",
+          "x": 298,
+          "y": 92,
+          "base_mw": 65.0,
+          "is_connected": true,
+          "line_capacity": 115.0
+        },
+        {
+          "id": "load_e2",
+          "name": "東港湾工場",
+          "substation_id": "sub_e",
+          "x": 298,
+          "y": 172,
+          "base_mw": 50.0,
+          "is_connected": true,
+          "line_capacity": 100.0
+        }
+      ],
+      "build_slots": [
+        { "id": "slot_w1", "substation_id": "sub_w", "x": 112, "y": 188 },
+        { "id": "slot_e1", "substation_id": "sub_e", "x": 170, "y": 82 },
+        { "id": "slot_e2", "substation_id": "sub_e", "x": 170, "y": 184 }
+      ],
+      "events": [
+        {
+          "id": "s4_ev1",
+          "trigger_sec": 55.0,
+          "duration_sec": 30.0,
+          "template": "heatwave"
+        },
+        {
+          "id": "s4_ev2",
+          "trigger_sec": 135.0,
+          "duration_sec": 30.0,
+          "template": "weather_cloudy"
+        },
+        {
+          "id": "s4_ev3",
+          "trigger_sec": 185.0,
+          "duration_sec": 0.0,
+          "event_type": "add_load",
+          "title": "東データセンター稼働",
+          "description": "東エリアにデータセンター(30MW)が接続。連系線の過熱に注意！",
+          "params": {
+            "load": {
+              "id": "load_e3",
+              "name": "東DC",
+              "substation_id": "sub_e",
+              "x": 298,
+              "y": 132,
+              "base_mw": 30.0,
+              "is_connected": true,
+              "line_capacity": 80.0
+            }
+          }
+        },
+        {
+          "id": "s4_ev4",
+          "trigger_sec": 265.0,
+          "duration_sec": 30.0,
+          "template": "evening_rush"
+        }
+      ]
+    },
+    {
+      "id": "stage_5",
+      "number": 5,
+      "title": "嵐と寒波の総力戦",
+      "subtitle": "全設備・連続イベント・発電機突発停止",
+      "target_days": 3,
+      "start_hour": 6.0,
+      "start_weather": "sunny",
+      "start_money": 110000,
+      "freq_tolerance": 0.40,
+      "max_violation_sec": 4.5,
+      "target_revenue": 1800000,
+      "enable_day_night_curve": true,
+      "available_generators": ["thermal", "advanced_thermal", "hydro", "solar", "pumped_hydro"],
+      "available_upgrades": ["lfc", "radar", "cooling", "quick_cmd"],
+      "enable_emergency_help": true,
+      "substations": [
+        { "id": "sub_w", "name": "西変電所", "x": 112, "y": 132 },
+        { "id": "sub_e", "name": "東変電所", "x": 228, "y": 132 }
+      ],
+      "tie_lines": [
+        {
+          "id": "tie_we",
+          "from_substation": "sub_w",
+          "to_substation": "sub_e",
+          "capacity_mw": 70.0
+        }
+      ],
+      "generators": [
+        {
+          "id": "gen_w1",
+          "name": "西新型火力",
+          "gen_type": "advanced_thermal",
+          "substation_id": "sub_w",
+          "x": 42,
+          "y": 82,
+          "initial_mw": 75.0,
+          "gf_enabled": true,
+          "is_connected": true,
+          "line_capacity": 140.0
+        },
+        {
+          "id": "gen_w2",
+          "name": "西水力ダム",
+          "gen_type": "hydro",
+          "substation_id": "sub_w",
+          "x": 42,
+          "y": 132,
+          "is_connected": true,
+          "line_capacity": 70.0
+        },
+        {
+          "id": "gen_w3",
+          "name": "西揚水ダム",
+          "gen_type": "pumped_hydro",
+          "substation_id": "sub_w",
+          "x": 42,
+          "y": 182,
+          "is_connected": true,
+          "line_capacity": 90.0
+        },
+        {
+          "id": "gen_e1",
+          "name": "東火力1号",
+          "gen_type": "thermal",
+          "substation_id": "sub_e",
+          "x": 228,
+          "y": 76,
+          "initial_mw": 45.0,
+          "is_connected": true,
+          "line_capacity": 100.0
+        },
+        {
+          "id": "gen_e2",
+          "name": "東メガソーラー",
+          "gen_type": "solar",
+          "substation_id": "sub_e",
+          "x": 228,
+          "y": 188,
+          "is_connected": true,
+          "line_capacity": 90.0
+        }
+      ],
+      "loads": [
+        {
+          "id": "load_w1",
+          "name": "西メトロ",
+          "substation_id": "sub_w",
+          "x": 112,
+          "y": 76,
+          "base_mw": 75.0,
+          "is_connected": true,
+          "line_capacity": 130.0
+        },
+        {
+          "id": "load_e1",
+          "name": "東中央都市",
+          "substation_id": "sub_e",
+          "x": 298,
+          "y": 88,
+          "base_mw": 80.0,
+          "is_connected": true,
+          "line_capacity": 135.0
+        },
+        {
+          "id": "load_e2",
+          "name": "東重工エリア",
+          "substation_id": "sub_e",
+          "x": 298,
+          "y": 176,
+          "base_mw": 65.0,
+          "is_connected": true,
+          "line_capacity": 120.0
+        }
+      ],
+      "build_slots": [
+        { "id": "slot_w1", "substation_id": "sub_w", "x": 112, "y": 188 },
+        { "id": "slot_e1", "substation_id": "sub_e", "x": 170, "y": 82 },
+        { "id": "slot_e2", "substation_id": "sub_e", "x": 170, "y": 184 }
+      ],
+      "events": [
+        {
+          "id": "s5_ev1",
+          "trigger_sec": 45.0,
+          "duration_sec": 35.0,
+          "template": "storm"
+        },
+        {
+          "id": "s5_ev2",
+          "trigger_sec": 100.0,
+          "duration_sec": 0.0,
+          "template": "gen_fault",
+          "params": { "fault_sec": 18.0, "generator_id": "gen_e1" }
+        },
+        {
+          "id": "s5_ev3",
+          "trigger_sec": 150.0,
+          "duration_sec": 30.0,
+          "template": "abundant_water"
+        },
+        {
+          "id": "s5_ev4",
+          "trigger_sec": 210.0,
+          "duration_sec": 35.0,
+          "template": "cold_wave"
+        },
+        {
+          "id": "s5_ev5",
+          "trigger_sec": 280.0,
+          "duration_sec": 0.0,
+          "template": "gen_fault",
+          "params": { "fault_sec": 18.0 }
+        },
+        {
+          "id": "s5_ev6",
+          "trigger_sec": 300.0,
+          "duration_sec": 35.0,
+          "template": "storm"
+        }
+      ]
+    }
+  ],
+  "endless": {
+    "id": "endless",
+    "number": 99,
+    "title": "エンドレス・グリッド",
+    "subtitle": "限界まで系統を維持し累計売電額を競え",
+    "target_days": 999,
+    "start_hour": 6.0,
+    "start_weather": "sunny",
+    "start_money": 60000,
+    "freq_tolerance": 0.50,
+    "max_violation_sec": 5.0,
+    "target_revenue": 1500000,
+    "enable_day_night_curve": true,
+    "is_endless": true,
+    "available_generators": ["thermal", "advanced_thermal", "hydro", "solar", "pumped_hydro"],
+    "available_upgrades": ["lfc", "radar", "cooling", "quick_cmd"],
+    "enable_emergency_help": true,
+    "substations": [
+      { "id": "sub_w", "name": "西変電所", "x": 112, "y": 132 },
+      { "id": "sub_e", "name": "東変電所", "x": 228, "y": 132 }
+    ],
+    "tie_lines": [
+      {
+        "id": "tie_we",
+        "from_substation": "sub_w",
+        "to_substation": "sub_e",
+        "capacity_mw": 75.0
+      }
+    ],
+    "generators": [
+      {
+        "id": "gen_w1",
+        "name": "西新型火力",
+        "gen_type": "advanced_thermal",
+        "substation_id": "sub_w",
+        "x": 42,
+        "y": 88,
+        "initial_mw": 65.0,
+        "gf_enabled": true,
+        "is_connected": true,
+        "line_capacity": 140.0
+      },
+      {
+        "id": "gen_w2",
+        "name": "西水力",
+        "gen_type": "hydro",
+        "substation_id": "sub_w",
+        "x": 42,
+        "y": 176,
+        "is_connected": true,
+        "line_capacity": 70.0
+      },
+      {
+        "id": "gen_e1",
+        "name": "東太陽光",
+        "gen_type": "solar",
+        "substation_id": "sub_e",
+        "x": 228,
+        "y": 76,
+        "is_connected": true,
+        "line_capacity": 90.0
+      },
+      {
+        "id": "gen_e2",
+        "name": "東揚水ダム",
+        "gen_type": "pumped_hydro",
+        "substation_id": "sub_e",
+        "x": 228,
+        "y": 188,
+        "is_connected": true,
+        "line_capacity": 90.0
+      }
+    ],
+    "loads": [
+      {
+        "id": "load_w1",
+        "name": "西シティ",
+        "substation_id": "sub_w",
+        "x": 112,
+        "y": 76,
+        "base_mw": 55.0,
+        "is_connected": true,
+        "line_capacity": 120.0
+      },
+      {
+        "id": "load_e1",
+        "name": "東メトロ",
+        "substation_id": "sub_e",
+        "x": 298,
+        "y": 92,
+        "base_mw": 65.0,
+        "is_connected": true,
+        "line_capacity": 130.0
+      },
+      {
+        "id": "load_e2",
+        "name": "東工業区",
+        "substation_id": "sub_e",
+        "x": 298,
+        "y": 172,
+        "base_mw": 45.0,
+        "is_connected": true,
+        "line_capacity": 110.0
+      }
+    ],
+    "build_slots": [
+      { "id": "slot_w1", "substation_id": "sub_w", "x": 112, "y": 188 },
+      { "id": "slot_e1", "substation_id": "sub_e", "x": 170, "y": 82 },
+      { "id": "slot_e2", "substation_id": "sub_e", "x": 170, "y": 184 }
+    ],
+    "events": []
+  }
+}

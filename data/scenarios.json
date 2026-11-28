@@ -1,0 +1,69 @@
+{
+  "templates": {
+    "weather_cloudy": {
+      "event_type": "weather",
+      "title": "くもり空の接近",
+      "description": "雲が広がり太陽光出力が低下します。",
+      "params": { "weather": "cloudy" }
+    },
+    "weather_rain": {
+      "event_type": "weather",
+      "title": "降雨・悪天候",
+      "description": "雨により太陽光が大幅低下、水力が+25%アップ。",
+      "params": { "weather": "rain" }
+    },
+    "weather_sunny": {
+      "event_type": "weather",
+      "title": "快晴へ回復",
+      "description": "天気が回復し太陽光発電がフル稼働します。",
+      "params": { "weather": "sunny" }
+    },
+    "storm": {
+      "event_type": "weather",
+      "title": "大型台風・嵐の襲来",
+      "description": "暴風雨で太陽光が激減！水力+25%、需要+15%、単価+40%。",
+      "params": { "weather": "rain", "load_multiplier": 1.15, "price_multiplier": 1.4 }
+    },
+    "evening_rush": {
+      "event_type": "load_multiplier",
+      "title": "夕方ピークラッシュ",
+      "description": "帰宅・空調集中で需要+15%、売電単価+30%。",
+      "params": { "load_multiplier": 1.15, "price_multiplier": 1.3 }
+    },
+    "heatwave": {
+      "event_type": "load_multiplier",
+      "title": "猛暑警報",
+      "description": "冷房需要が急増(+25%)、売電単価が高騰(+50%)。",
+      "params": { "load_multiplier": 1.25, "price_multiplier": 1.5 }
+    },
+    "cold_wave": {
+      "event_type": "load_multiplier",
+      "title": "大寒波到来",
+      "description": "暖房需要が急増(+30%)、売電単価が高騰(+60%)。",
+      "params": { "load_multiplier": 1.30, "price_multiplier": 1.6 }
+    },
+    "abundant_water": {
+      "event_type": "hydro_multiplier",
+      "title": "豊水期ボーナス",
+      "description": "ダム流入量増加で水力発電の出力が+30%。",
+      "params": { "hydro_multiplier": 1.30 }
+    },
+    "gen_fault": {
+      "event_type": "gen_fault",
+      "title": "発電機トラブル",
+      "description": "発電所が一時停止しました。復旧まで予備力で凌いでください。",
+      "params": { "fault_sec": 20.0 }
+    }
+  },
+  "endless_pool": [
+    { "template": "weather_cloudy", "duration_sec": 30.0 },
+    { "template": "weather_rain", "duration_sec": 30.0 },
+    { "template": "weather_sunny", "duration_sec": 0.0 },
+    { "template": "evening_rush", "duration_sec": 25.0 },
+    { "template": "heatwave", "duration_sec": 25.0 },
+    { "template": "cold_wave", "duration_sec": 25.0 },
+    { "template": "storm", "duration_sec": 30.0 },
+    { "template": "abundant_water", "duration_sec": 30.0 },
+    { "template": "gen_fault", "duration_sec": 0.0 }
+  ]
+}
